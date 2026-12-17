@@ -5,6 +5,7 @@ import github_releases
 
 def main():
     def transform(release_notes: str) -> str:
+        release_notes = re.sub(r"<details\b[^>]*>.*?</details>", "Details omitted.", release_notes, flags=re.DOTALL)
         release_notes = re.sub(r"^#+ Release Notes.*", "", release_notes)
         release_notes = re.sub(r"#+ Contributors.+", "", release_notes, flags=re.DOTALL)
         release_notes = re.sub(r"#+ Install ruff .+", "", release_notes, flags=re.DOTALL)
